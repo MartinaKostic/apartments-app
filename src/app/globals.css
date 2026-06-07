@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #1c1c1c;
+}
+
+/*
+ * Teme po stranici — boje se aktiviraju preko data-site atributa
+ * koji postavlja src/app/[site]/layout.tsx. Iste Tailwind klase
+ * (bg-brand, text-brand-dark...) tako daju različit izgled po brendu.
+ */
+
+/* Postira — pastelno plavo-zelena, smireno mediteranski */
+[data-site="postira"] {
+  --brand: #4f9a94;
+  --brand-soft: #e3f1ef;
+  --brand-dark: #2f615c;
+  --accent: #9ccbc4;
+}
+
+/* Baška Voda — veselo: morsko plava + sunčano žuta */
+[data-site="baska"] {
+  --brand: #2f6db5;
+  --brand-soft: #fdf4da;
+  --brand-dark: #1d4c84;
+  --accent: #f6c453;
+}
+
+/* Mapiranje varijabli u Tailwind klase (bg-brand, text-brand-soft, ...) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-dark: var(--brand-dark);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
