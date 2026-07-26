@@ -4,6 +4,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 
 import { isSiteKey, SITES } from "@/config/sites";
+import Reviews from "@/components/Reviews";
 
 interface HomePageProps {
   params: Promise<{ site: string }>;
@@ -61,7 +62,7 @@ export default async function HomePage({ params }: HomePageProps) {
           src={`/hero-${site}.jpg`}
           alt=""
           aria-hidden
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-[center_25%]"
         />
         {/* Preljev u boji brenda preko slike — da bijeli tekst bude čitljiv.
             Baška je prozirnija (plavi, laganiji) da se slika više vidi. */}
@@ -147,6 +148,9 @@ export default async function HomePage({ params }: HomePageProps) {
           </ul>
         )}
       </section>
+
+      {/* Recenzije gostiju (prikaže se samo ako ih ima) */}
+      <Reviews site={site} />
     </main>
   );
 }
