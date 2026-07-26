@@ -14,6 +14,7 @@ export interface OtherSiteLink {
 const NAV_ITEMS = [
   { label: "Apartmani", href: "/#apartmani" },
   { label: "Recenzije", href: "/#recenzije" },
+  { label: "Okolica", href: "/#okolica" },
   { label: "Kontakt", href: "/#kontakt" },
 ];
 

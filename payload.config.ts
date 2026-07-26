@@ -15,6 +15,7 @@ import { Users } from "./src/collections/Users";
 import { Media } from "./src/collections/Media";
 import { Apartments } from "./src/collections/Apartments";
 import { Reviews } from "./src/collections/Reviews";
+import { Recommendations } from "./src/collections/Recommendations";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -25,8 +26,8 @@ export default buildConfig({
     user: Users.slug,
   },
 
-  // Sve naše tablice — korisnici, slike, apartmani i recenzije
-  collections: [Users, Media, Apartments, Reviews],
+  // Sve naše tablice — korisnici, slike, apartmani, recenzije, preporuke
+  collections: [Users, Media, Apartments, Reviews, Recommendations],
 
   // Rich-text editor za duže opise (sadržaj apartmana, lokacija...)
   editor: lexicalEditor(),

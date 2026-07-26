@@ -5,6 +5,7 @@ import config from "@payload-config";
 
 import { isSiteKey, SITES } from "@/config/sites";
 import Reviews from "@/components/Reviews";
+import Nearby from "@/components/Nearby";
 
 interface HomePageProps {
   params: Promise<{ site: string }>;
@@ -151,6 +152,9 @@ export default async function HomePage({ params }: HomePageProps) {
 
       {/* Recenzije gostiju (prikaže se samo ako ih ima) */}
       <Reviews site={site} />
+
+      {/* Okolica / preporuke (prikaže se samo ako ih ima) */}
+      <Nearby site={site} />
     </main>
   );
 }
