@@ -87,7 +87,7 @@ export default async function ApartmentPage({ params }: PageProps) {
 
   return (
     <main className="flex flex-1 flex-col bg-brand-soft">
-      <div className="mx-auto w-full max-w-5xl px-6 py-10">
+      <div className="mx-auto w-full max-w-5xl px-6 pb-10 pt-28">
         <Link href="/" className="text-sm text-brand hover:text-brand-dark">
           ← Svi apartmani
         </Link>
@@ -98,7 +98,7 @@ export default async function ApartmentPage({ params }: PageProps) {
         {apt.kratkiOpis && <p className="mt-2 text-lg text-brand">{apt.kratkiOpis}</p>}
 
         {/* Glavna slika */}
-        <div className="mt-6 aspect-[16/10] w-full overflow-hidden rounded-2xl bg-white ring-1 ring-black/5">
+        <div className="mt-6 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-card)] bg-white ring-1 ring-black/5">
           {mainImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -122,7 +122,7 @@ export default async function ApartmentPage({ params }: PageProps) {
               return (
                 <div
                   key={i}
-                  className="aspect-square overflow-hidden rounded-xl bg-white ring-1 ring-black/5"
+                  className="aspect-square overflow-hidden rounded-[var(--radius-card)] bg-white ring-1 ring-black/5"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

@@ -1,18 +1,15 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 
-import {
-  SITES,
-  otherSites,
-  siteHref,
-  townOf,
-  type SiteKey,
-} from "@/config/sites";
+/** Drugi sajt (Postira↔Baška), već izračunata adresa dolazi iz layouta. */
+export interface OtherSiteLink {
+  key: string;
+  town: string;
+  href: string;
+}
 
 /**
- * Stavke gornjeg menija. Vode na sekcije početne stranice (# = usidreno mjesto),
- * pa klik "Kontakt" skrola stranicu dolje do te sekcije.
- * Recenzije i Okolica dodajemo u sljedećim koracima kad te sekcije naprave.
+ * Stavke gornjeg menija. Vode na sekcije početne stranice (# = usidreno mjesto).
+ * Recenzije i Okolica dodajemo u sljedećim koracima.
  */
 const NAV_ITEMS = [
   { label: "Apartmani", href: "/#apartmani" },
@@ -20,24 +17,26 @@ const NAV_ITEMS = [
 ];
 
 /**
- * Gornja traka (navbar) — vidljiva na svakoj stranici sajta.
- * Lijevo naziv objekta (vodi na početnu), desno meni + link na drugi sajt.
- * Async je jer čita domenu (host) da bi link na drugi sajt vodio na pravu adresu.
+ * Gornja traka — UVIJEK isti izgled: prozirno-zamućena bijela podloga koja
+ * pluta (fixed) preko sadržaja. Zato se na vrhu hero vidi kroz nju
+ * (nema bijelog bloka), a na svijetlim stranicama tamni tekst ostaje čitljiv.
  */
-export default async function Navbar({ site }: { site: SiteKey }) {
-  const config = SITES[site];
-  const host = (await headers()).get("host") ?? "";
-  const others = otherSites(site);
-
+export default function Navbar({
+  siteName,
+  others,
+}: {
+  siteName: string;
+  others: OtherSiteLink[];
+}) {
   return (
-    <header className="sticky top-0 z-50 border-b border-black/5 bg-white/90 backdrop-blur">
+    <header className="fixed top-0 z-50 w-full border-b border-black/5 bg-white/75 backdrop-blur">
       <nav className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-4">
-        {/* Naziv objekta — klik vodi na početnu stranicu */}
+        {/* Naziv objekta — klik vodi na početnu */}
         <Link
           href="/"
           className="text-lg font-bold tracking-tight text-brand-dark"
         >
-          {config.name}
+          {siteName}
         </Link>
 
         <div className="flex items-center gap-6">
@@ -47,7 +46,7 @@ export default async function Navbar({ site }: { site: SiteKey }) {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-sm font-medium text-brand transition hover:text-brand-dark"
+                  className="text-sm font-medium text-brand transition-colors hover:text-brand-dark"
                 >
                   {item.label}
                 </Link>
@@ -59,10 +58,10 @@ export default async function Navbar({ site }: { site: SiteKey }) {
           {others.map((other) => (
             <a
               key={other.key}
-              href={siteHref(other, host)}
-              className="rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-brand-dark transition hover:opacity-90"
+              href={other.href}
+              className="rounded-[var(--radius-btn)] bg-accent px-4 py-1.5 text-sm font-semibold text-brand-dark transition hover:opacity-90"
             >
-              {townOf(other)} ↗
+              {other.town} ↗
             </a>
           ))}
         </div>

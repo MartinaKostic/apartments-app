@@ -33,7 +33,7 @@ export const SITES: Record<SiteKey, SiteConfig> = {
     key: "baska",
     name: "Studio apartmani Baška H2O",
     tagline: "200 metara od plaže na Makarskoj rivijeri",
-    location: "Baška Voda",
+    location: "Baška Voda, Makarska rivijera",
     // TODO: zamijeniti pravom domenom kad bude kupljena
     domains: ["baska.localhost", "baska-h2o.hr", "www.baska-h2o.hr"],
   },

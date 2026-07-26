@@ -3,28 +3,43 @@
 :root {
   --background: #ffffff;
   --foreground: #1c1c1c;
+
+  /* Zadane vrijednosti (Baška-stil); svaki sajt ih pregazi ispod. */
+  --font-heading: var(--font-geist-sans);
+  --radius-btn: 9999px;
+  --radius-card: 1rem;
 }
 
 /*
- * Teme po stranici — boje se aktiviraju preko data-site atributa
- * koji postavlja src/app/[site]/layout.tsx. Iste Tailwind klase
- * (bg-brand, text-brand-dark...) tako daju različit izgled po brendu.
+ * Teme po stranici — aktiviraju se preko data-site atributa koji postavlja
+ * src/app/(frontend)/[site]/layout.tsx. Iste Tailwind klase (bg-brand,
+ * text-brand-dark, rounded-[var(--radius-btn)]...) tako daju različit
+ * izgled po brendu: boje, font naslova I oblinu gumba/kartica.
  */
 
-/* Postira — pastelno plavo-zelena, smireno mediteranski */
+/* Postira — pistacija zelena + krem; elegantno i svježe:
+   serif naslovi (Playfair) i oštriji, profinjeni gumbi. */
 [data-site="postira"] {
-  --brand: #4f9a94;
-  --brand-soft: #e3f1ef;
-  --brand-dark: #2f615c;
-  --accent: #9ccbc4;
+  --brand: #6f8f5f; /* pistacija zelena (srednja) */
+  --brand-soft: #f3f1e6; /* krem */
+  --brand-dark: #40563a; /* duboka zelena — naslovi, tekst */
+  --accent: #bcd79a; /* svijetla pistacija — gumbi/detalji */
+
+  --font-heading: var(--font-playfair);
+  --radius-btn: 0.25rem; /* gotovo oštro — sofisticirano */
+  --radius-card: 0.5rem;
 }
 
-/* Baška Voda — veselo: morsko plava + sunčano žuta */
+/* Baška Voda — morsko plava + sunčano žuta; razigrano i zaobljeno. */
 [data-site="baska"] {
   --brand: #2f6db5;
   --brand-soft: #fdf4da;
   --brand-dark: #1d4c84;
   --accent: #f6c453;
+
+  --font-heading: var(--font-geist-sans);
+  --radius-btn: 9999px; /* pill gumbi */
+  --radius-card: 1rem;
 }
 
 /* Mapiranje varijabli u Tailwind klase (bg-brand, text-brand-soft, ...) */
@@ -42,4 +57,11 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Naslovi koriste font pojedinog brenda (Postira: elegantni serif). */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
 }

@@ -53,10 +53,28 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <main className="flex flex-1 flex-col bg-brand-soft">
-      {/* Hero — veliki uvodni dio umjesto običnog naslova */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand to-brand-dark px-6 py-24 text-center text-white sm:py-32">
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-5">
-          <span className="rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium backdrop-blur">
+      {/* Hero — ide skroz do vrha (navbar pluta proziran preko njega) */}
+      <section className="relative overflow-hidden px-6 pb-24 pt-36 text-center text-white sm:pb-32 sm:pt-44">
+        {/* Pozadinska slika (privremeni placeholder — zamijeniti pravom fotkom) */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`/hero-${site}.jpg`}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        {/* Preljev u boji brenda preko slike — da bijeli tekst bude čitljiv.
+            Baška je prozirnija (plavi, laganiji) da se slika više vidi. */}
+        <div
+          className={`absolute inset-0 bg-gradient-to-br ${
+            site === "baska"
+              ? "from-brand-dark/60 to-brand/25"
+              : "from-brand-dark/85 to-brand/55"
+          }`}
+        />
+
+        <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-5">
+          <span className="rounded-[var(--radius-btn)] bg-white/15 px-4 py-1.5 text-sm font-medium backdrop-blur">
             {siteConfig.location}
           </span>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
@@ -65,7 +83,7 @@ export default async function HomePage({ params }: HomePageProps) {
           <p className="max-w-xl text-lg text-white/90">{siteConfig.tagline}</p>
           <a
             href="#kontakt"
-            className="mt-2 rounded-full bg-accent px-6 py-3 font-semibold text-brand-dark shadow-sm transition hover:opacity-90"
+            className="mt-2 rounded-[var(--radius-btn)] bg-accent px-6 py-3 font-semibold text-brand-dark shadow-sm transition hover:opacity-90"
           >
             Pošalji upit
           </a>
@@ -86,7 +104,7 @@ export default async function HomePage({ params }: HomePageProps) {
                 <li key={apt.id}>
                   <Link
                     href={`/apartman/${apt.slug}`}
-                    className="block h-full overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition hover:shadow-md"
+                    className="block h-full overflow-hidden rounded-[var(--radius-card)] bg-white shadow-sm ring-1 ring-black/5 transition hover:shadow-md"
                   >
                   <div className="aspect-[4/3] w-full overflow-hidden bg-brand-soft">
                     {img ? (

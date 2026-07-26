@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { isSiteKey, SITES } from "@/config/sites";
+import { isSiteKey, SITES, otherSites, siteHref, townOf } from "@/config/sites";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -32,10 +33,19 @@ export default async function SiteLayout({
   // Ako netko ručno upiše /nepostojeci-site → 404
   if (!isSiteKey(site)) notFound();
 
+  // Adresu drugog sajta računamo ovdje (server ima pristup domeni)
+  // pa je proslijedimo Navbaru, koji je klijentska komponenta.
+  const host = (await headers()).get("host") ?? "";
+  const others = otherSites(site).map((o) => ({
+    key: o.key,
+    town: townOf(o),
+    href: siteHref(o, host),
+  }));
+
   return (
     // data-site aktivira temu tog brenda (vidi globals.css)
     <div data-site={site} className="flex min-h-screen flex-col">
-      <Navbar site={site} />
+      <Navbar siteName={SITES[site].name} others={others} />
       {children}
       <Footer site={site} />
     </div>
