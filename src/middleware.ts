@@ -8,7 +8,7 @@ import { DEFAULT_SITE, siteFromHost } from "@/config/sites";
  * Primjer: baska-h2o.hr/cjenik  →  interno /baska/cjenik
  * Posjetitelj u pregledniku i dalje vidi svoju domenu (rewrite, ne redirect).
  */
-export default function proxy(request: NextRequest) {
+export function middleware(request: NextRequest) {
   // host može sadržavati port (localhost:3000) — port odbacujemo
   const host = request.headers.get("host")?.split(":")[0] ?? "";
   const site = siteFromHost(host)?.key ?? DEFAULT_SITE;
@@ -19,6 +19,8 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Preskačemo interne Next.js rute, API rute i datoteke (slike, fontovi...)
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  // Preskačemo: interne Next.js rute (_next), Payload admin (admin),
+  // API rute (api) i datoteke s ekstenzijom (slike, fontovi...).
+  // Te rute NE preusmjeravamo po domeni — Payload ih servira izravno.
+  matcher: ["/((?!_next|admin|api|.*\\..*).*)"],
 };

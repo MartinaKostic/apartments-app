@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isSiteKey, SITES } from "@/config/sites";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 interface SiteLayoutProps {
   children: React.ReactNode;
@@ -14,6 +16,7 @@ export async function generateMetadata({
 }: Pick<SiteLayoutProps, "params">): Promise<Metadata> {
   const { site } = await params;
   if (!isSiteKey(site)) return {};
+
   const config = SITES[site];
   return {
     title: { default: config.name, template: `%s | ${config.name}` },
@@ -21,7 +24,10 @@ export async function generateMetadata({
   };
 }
 
-export default async function SiteLayout({ children, params }: SiteLayoutProps) {
+export default async function SiteLayout({
+  children,
+  params,
+}: SiteLayoutProps) {
   const { site } = await params;
   // Ako netko ručno upiše /nepostojeci-site → 404
   if (!isSiteKey(site)) notFound();
@@ -29,7 +35,9 @@ export default async function SiteLayout({ children, params }: SiteLayoutProps) 
   return (
     // data-site aktivira temu tog brenda (vidi globals.css)
     <div data-site={site} className="flex min-h-screen flex-col">
+      <Navbar site={site} />
       {children}
+      <Footer site={site} />
     </div>
   );
 }

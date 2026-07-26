@@ -49,3 +49,29 @@ export function siteFromHost(host: string): SiteConfig | undefined {
 export function isSiteKey(value: string): value is SiteKey {
   return value in SITES;
 }
+
+/** Sve ostale stranice osim trenutne — za međusobno povezivanje (npr. Baška → Postira). */
+export function otherSites(current: SiteKey): SiteConfig[] {
+  return Object.values(SITES).filter((site) => site.key !== current);
+}
+
+/**
+ * Gradi punu web adresu do druge stranice, čuvajući okruženje:
+ * lokalno (localhost) → *.localhost s istim portom (npr. http://postira.localhost:3000),
+ * uživo → prava .hr domena (npr. https://apartman-paramarin.hr).
+ */
+export function siteHref(target: SiteConfig, currentHost: string): string {
+  if (currentHost.includes("localhost")) {
+    const port = currentHost.split(":")[1];
+    const local =
+      target.domains.find((d) => d.endsWith("localhost")) ?? target.domains[0];
+    return `http://${local}${port ? `:${port}` : ""}`;
+  }
+  const prod = target.domains.find((d) => !d.endsWith("localhost")) ?? target.domains[0];
+  return `https://${prod}`;
+}
+
+/** Kratko ime mjesta iz "Postira, otok Brač" → "Postira" (za gumbe/linkove). */
+export function townOf(site: SiteConfig): string {
+  return site.location.split(",")[0].trim();
+}
